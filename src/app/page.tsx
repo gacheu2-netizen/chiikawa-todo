@@ -70,40 +70,40 @@ export default function DashboardPage() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-nowrap items-center gap-1.5 pt-1">
           <button
             type="button"
             onClick={() => setCategory("weeding")}
-            className={`px-3 py-1.5 rounded-xl border-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`px-2.5 py-1.5 rounded-xl border-2 text-xs font-bold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               category === "weeding"
                 ? "bg-weeding-container text-on-weeding-container border-ink"
                 : "bg-white text-on-surface-variant border-outline-variant"
             }`}
           >
-            <Sprout className="w-3.5 h-3.5" />
+            <Sprout className="w-3.5 h-3.5 shrink-0" />
             <span>제초 (+10C)</span>
           </button>
 
           <button
             type="button"
             onClick={() => setCategory("subjugation")}
-            className={`px-3 py-1.5 rounded-xl border-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`px-2.5 py-1.5 rounded-xl border-2 text-xs font-bold flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               category === "subjugation"
                 ? "bg-subjugation-container text-on-subjugation-container border-ink"
                 : "bg-white text-on-surface-variant border-outline-variant"
             }`}
           >
-            <Swords className="w-3.5 h-3.5" />
+            <Swords className="w-3.5 h-3.5 shrink-0" />
             <span>토벌 (+50C)</span>
           </button>
 
-          <label className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant">
-            <Calendar className="w-3.5 h-3.5" />
+          <label className="ml-auto flex items-center gap-1 min-w-0 text-xs font-semibold text-on-surface-variant">
+            <Calendar className="w-3.5 h-3.5 shrink-0" />
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-lg border border-ink bg-surface px-2 py-1 text-xs text-ink"
+              className="w-[116px] min-w-0 rounded-lg border border-ink bg-surface px-1.5 py-1 text-xs text-ink"
             />
           </label>
         </div>

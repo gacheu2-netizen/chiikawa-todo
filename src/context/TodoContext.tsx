@@ -175,28 +175,33 @@ interface TodoContextValue extends PersistedState {
 const TodoContext = createContext<TodoContextValue | null>(null);
 
 export function TodoProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<PersistedState>(() => {
-    if (typeof window === "undefined") return DEFAULT_STATE;
+  const [state, setState] = useState<PersistedState>(DEFAULT_STATE);
+  const [hydrated, setHydrated] = useState(false);
+  const [isHappyFlash, setIsHappyFlash] = useState(false);
+  const [customBannerMsg, setCustomBannerMsg] = useState<string | null>(null);
+  const [todayStr, setTodayStr] = useState("");
+
+  useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PersistedState>) };
+        setState({ ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PersistedState>) });
       }
     } catch {
       // ignore storage errors
     }
-    return DEFAULT_STATE;
-  });
-  const [isHappyFlash, setIsHappyFlash] = useState(false);
-  const [customBannerMsg, setCustomBannerMsg] = useState<string | null>(null);
+    setTodayStr(getLocalDateStr(new Date()));
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       // ignore storage errors
     }
-  }, [state]);
+  }, [state, hydrated]);
 
   const triggerHappy = (msg: string) => {
     setCustomBannerMsg(msg);
@@ -205,10 +210,6 @@ export function TodoProvider({ children }: { children: React.ReactNode }) {
       setIsHappyFlash(false);
     }, 3500);
   };
-
-  const [todayStr] = useState(() =>
-    typeof window === "undefined" ? "" : getLocalDateStr(new Date())
-  );
 
   const hasUrgentTodo = useMemo(() => {
     if (!todayStr) return false;
