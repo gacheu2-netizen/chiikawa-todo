@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff8f6;
+  --foreground: #3b2b23;
+
+  --color-coin-gold: #ffd86b;
+  --color-wood-tan: #f2d5cc;
+  --color-weeding: #0b8043;
+  --color-weeding-container: #d8f8e5;
+  --color-on-weeding-container: #07542c;
+  --color-subjugation: #c93654;
+  --color-subjugation-container: #ffe4e8;
+  --color-on-subjugation-container: #7a0d25;
+  --color-success: #0b8043;
+
+  --color-primary: #c93654;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ff8593;
+  --color-on-primary-container: #3b0912;
+
+  --color-secondary: #9e5118;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffd86b;
+  --color-on-secondary-container: #3b2b23;
+
+  --color-tertiary: #007a58;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #b8f5dd;
+  --color-on-tertiary-container: #003827;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #fff8f6;
+  --color-surface-dim: #fad1c9;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff0ee;
+  --color-surface-container: #ffe9e5;
+  --color-surface-container-high: #ffe2dd;
+  --color-surface-container-highest: #ffdad4;
+  --color-surface-variant: #ffe8e2;
+  --color-on-surface: #3b2b23;
+  --color-on-surface-variant: #5c433e;
+
+  --color-outline: #8a6d68;
+  --color-outline-variant: #f2cbc4;
+  --color-ink: #3b2b23;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--color-ink);
+
+  --color-coin-gold: var(--color-coin-gold);
+  --color-wood-tan: var(--color-wood-tan);
+  --color-weeding: var(--color-weeding);
+  --color-weeding-container: var(--color-weeding-container);
+  --color-on-weeding-container: var(--color-on-weeding-container);
+  --color-subjugation: var(--color-subjugation);
+  --color-subjugation-container: var(--color-subjugation-container);
+  --color-on-subjugation-container: var(--color-on-subjugation-container);
+
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+
+  --color-tertiary: var(--color-tertiary);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-surface-variant: var(--color-surface-variant);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+
+  --font-display: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-ibm-plex-sans-kr), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ink-card {
+  background-color: #ffffff;
+  border: 2px solid #3b2b23;
+  box-shadow: 4px 4px 0px #3b2b23;
+}
+
+.ink-card-sm {
+  background-color: #ffffff;
+  border: 2px solid #3b2b23;
+  box-shadow: 2px 2px 0px #3b2b23;
+}
+
+.ink-btn {
+  border: 2px solid #3b2b23;
+  box-shadow: 2px 2px 0px #3b2b23;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.ink-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #3b2b23;
+}
